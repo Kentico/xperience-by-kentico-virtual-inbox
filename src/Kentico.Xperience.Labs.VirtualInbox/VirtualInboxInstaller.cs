@@ -9,10 +9,23 @@ internal static class VirtualInboxConstants
 {
     internal static class ResourceConstants
     {
-        public const string ResourceDisplayName = "Kentico Integration - Virtual Inbox";
-        public const string ResourceName = "CMS.Integration.VirtualInbox";
+        public const string ResourceDisplayName = "Kentico Labs - Virtual Inbox";
+        public const string ResourceName = "CMS.Labs.VirtualInbox";
         public const string ResourceDescription = "Kentico Virtual Inbox custom data";
         public const bool ResourceIsInDevelopment = false;
+
+        /// <summary>
+        /// Module code names used by earlier versions; the installer renames the existing module.
+        /// </summary>
+        public static readonly string[] LegacyResourceNames = ["CMS.Integration.VirtualInbox", "Kentico.Xperience.VirtualInbox"];
+    }
+
+    internal static class ClassConstants
+    {
+        /// <summary>
+        /// Virtual email class code name used before 3.0. The installer deletes it (and its table of captured emails).
+        /// </summary>
+        public const string LegacyVirtualEmailClassName = "Kentico.VirtualEmail";
     }
 }
 
@@ -27,16 +40,33 @@ internal class VirtualInboxModuleInstaller(IInfoProvider<ResourceInfo> resourceI
 
     public void Install()
     {
-        var resourceInfo = InstallModule();
+        var resourceInfo = GetOrCreateModule();
+
+        // The class must exist before the module is updated: with Continuous Integration enabled, updating
+        // the module resolves the dependencies of every object type registered in it
         InstallModuleClasses(resourceInfo);
+        RemoveLegacyClasses();
+        UpdateModule(resourceInfo);
     }
 
-    private ResourceInfo InstallModule()
+    private ResourceInfo GetOrCreateModule()
     {
         var resourceInfo = resourceInfoProvider.Get(VirtualInboxConstants.ResourceConstants.ResourceName)
-            ?? resourceInfoProvider.Get("Kentico.Xperience.VirtualInbox")
-            ?? new ResourceInfo();
+            ?? VirtualInboxConstants.ResourceConstants.LegacyResourceNames
+                .Select(resourceInfoProvider.Get)
+                .FirstOrDefault(r => r is not null);
 
+        if (resourceInfo is null)
+        {
+            resourceInfo = new ResourceInfo();
+            UpdateModule(resourceInfo);
+        }
+
+        return resourceInfo;
+    }
+
+    private void UpdateModule(ResourceInfo resourceInfo)
+    {
         resourceInfo.ResourceDisplayName = VirtualInboxConstants.ResourceConstants.ResourceDisplayName;
         resourceInfo.ResourceName = VirtualInboxConstants.ResourceConstants.ResourceName;
         resourceInfo.ResourceDescription = VirtualInboxConstants.ResourceConstants.ResourceDescription;
@@ -45,8 +75,19 @@ internal class VirtualInboxModuleInstaller(IInfoProvider<ResourceInfo> resourceI
         {
             resourceInfoProvider.Set(resourceInfo);
         }
+    }
 
-        return resourceInfo;
+    /// <summary>
+    /// Deletes classes from earlier versions, whose code no longer exists. Virtual emails are disposable
+    /// pre-production data, so they are not migrated.
+    /// </summary>
+    private static void RemoveLegacyClasses()
+    {
+        var legacyClass = DataClassInfoProvider.GetDataClassInfo(VirtualInboxConstants.ClassConstants.LegacyVirtualEmailClassName);
+        if (legacyClass is not null)
+        {
+            DataClassInfoProvider.DeleteDataClassInfo(legacyClass);
+        }
     }
 
     private static void InstallModuleClasses(ResourceInfo resourceInfo) =>
@@ -62,6 +103,17 @@ internal class VirtualInboxModuleInstaller(IInfoProvider<ResourceInfo> resourceI
         info.ClassDisplayName = "Virtual Email";
         info.ClassResourceID = resourceInfo.ResourceID;
         info.ClassType = ClassType.OTHER;
+
+        // Read by the code generator (scripts/Update-ObjectTypeClasses.ps1) for the TYPEINFO constructor
+        info.ClassCodeGenerationSettingsInfo = new ClassCodeGenerationSettings
+        {
+            NameSpace = typeof(VirtualEmailInfo).Namespace,
+            ObjectType = VirtualEmailInfo.OBJECT_TYPE,
+            GuidColumn = nameof(VirtualEmailInfo.VirtualEmailGUID),
+            LastModifiedColumn = nameof(VirtualEmailInfo.VirtualEmailSentUTCDate),
+            DisplayNameColumn = nameof(VirtualEmailInfo.VirtualEmailSubject),
+            CodeNameColumn = string.Empty,
+        };
 
         var formInfo = FormHelper.GetBasicFormDefinition(nameof(VirtualEmailInfo.VirtualEmailID));
 

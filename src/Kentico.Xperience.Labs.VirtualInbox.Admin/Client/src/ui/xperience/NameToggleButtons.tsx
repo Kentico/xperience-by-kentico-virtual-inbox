@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface ToggleItem {
   id: string;
@@ -23,7 +23,9 @@ export const NameToggleButtons = ({
         aria-selected={selectedItemId === item.id}
         className="xp-toggleItem"
         data-active={selectedItemId === item.id}
-        onClick={() => onChange(item.id)}
+        onClick={() => {
+          onChange(item.id);
+        }}
         role="tab"
         type="button"
       >

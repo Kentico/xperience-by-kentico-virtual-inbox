@@ -1,9 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Product>Xperience by Kentico Virtual Inbox MCP Server</Product>
+    <Product>Xperience by Kentico Labs: Virtual Inbox MCP server</Product>
     <Title>$(Product)</Title>
-    <PackageId>Kentico.Xperience.Labs.VirtualInbox.MCP</PackageId>
     <Description>Adds MCP server tools for Xperience by Kentico Virtual Inbox.</Description>
   </PropertyGroup>
 

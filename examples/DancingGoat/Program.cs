@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -19,8 +19,6 @@ using Kentico.OnlineMarketing.Web.Mvc;
 using Kentico.PageBuilder.Web.Mvc;
 using Kentico.Web.Mvc;
 using Kentico.Xperience.Mjml;
-using Kentico.Xperience.Labs.VirtualInbox;
-using Kentico.Xperience.Labs.VirtualInbox.MCP;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -31,6 +29,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+
 using ModelContextProtocol.AspNetCore;
 
 using Samples.DancingGoat;
@@ -63,24 +62,12 @@ builder.Services.AddKentico(features =>
 
 builder.Services.Configure<RouteOptions>(options => options.LowercaseUrls = true);
 
-builder.Services.ConfigureSystemSmtpOptions(builder.Configuration.GetSection("SystemSmtpOptions"));
-builder.Services.AddVirtualInboxClient(builder.Configuration);
-builder.Services
-    .AddMcpServer()
-    .WithHttpTransport()
-    .WithVirtualInboxTools();
-
 builder.Services.AddLocalization()
     .AddControllersWithViews()
     .AddViewLocalization()
     .AddDataAnnotationsLocalization(options =>
     {
         options.DataAnnotationLocalizerProvider = (type, factory) => factory.Create(typeof(SharedResources));
-    })
-    .Services
-    .Configure<EmailQueueOptions>(options =>
-    {
-        options.ArchiveDuration = 7;
     });
 
 builder.Services.AddDancingGoatServices();
@@ -94,11 +81,22 @@ if (builder.Environment.IsDevelopment())
     builder.Services.Configure<UrlResolveOptions>(options => options.UseSSL = false);
 }
 
+builder.AddDancingGoatLocalEnvironment();
+
+// After AddDancingGoatLocalEnvironment (AddXperienceSmtp): Virtual Inbox replaces the SMTP email client
+builder.Services.ConfigureSystemSmtpOptions(builder.Configuration.GetSection("SmtpOptions"));
+builder.Services.AddVirtualInboxClient(builder.Configuration);
+builder.Services
+    .AddMcpServer()
+    .WithHttpTransport()
+    .WithVirtualInboxTools();
+
 builder.AddDancingGoatManagementApi();
 
 var app = builder.Build();
 
 app.InitKentico();
+
 
 app.UseStaticFiles();
 

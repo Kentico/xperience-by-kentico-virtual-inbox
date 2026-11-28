@@ -36,8 +36,11 @@ What are some use cases for this integration?
 
 | Xperience Version | Library Version                                         |
 | ----------------- | ------------------------------------------------------- |
+| >= 31.11.0        | 3.0.0                                                   |
 | >= 31.9.2         | 2.0.0                                                   |
 | >= 31.2.0         | 1.0.0 - 1.4.0 (final release under the old package IDs) |
+
+Upgrading from 2.x: see [Upgrading from 2.x to 3.0](./docs/Usage-Guide.md#upgrading-from-2x-to-30).
 
 ### Dependencies
 
@@ -127,13 +130,13 @@ dotnet add package Kentico.Xperience.Labs.VirtualInbox.MCP
        },
        "your-app": {
          "type": "http",
-         "url": "http://localhost:31286/mcp"
+         "url": "http://localhost:46659/mcp"
        }
      }
    }
    ```
 
-For local system email delivery, configure Xperience system SMTP to point to a local SMTP sink such as Mailpit. The [Usage Guide](./docs/Usage-Guide.md#local-system-email-with-mailpit) includes an example, and the [Contributing Setup](./docs/Contributing-Setup.md#local-smtp) documents the Mailpit Docker command used by the Dancing Goat sample.
+For local system email delivery, configure Xperience system SMTP to point to a local SMTP sink such as Mailpit. The [Usage Guide](./docs/Usage-Guide.md#local-system-email-with-mailpit) includes an example, and the [Contributing Setup](./docs/Contributing-Setup.md#email) documents the Mailpit Docker command used by the Dancing Goat sample.
 
 > [!WARNING]
 > If used in a production environment, the MCP server exposes customer data without any authentication. The MCP server feature is **intended for development-environments only**.
@@ -160,6 +163,6 @@ Distributed under the MIT License. See [`LICENSE.md`](./LICENSE.md) for more inf
 
 This project has **Kentico Labs limited support**.
 
-See [`SUPPORT.md`](https://github.com/Kentico/.github/blob/main/SUPPORT.md#full-support) for more information.
+See [`SUPPORT.md`](https://github.com/Kentico/.github/blob/main/SUPPORT.md#labs-limited-support) for more information.
 
 For any security issues see [`SECURITY.md`](https://github.com/Kentico/.github/blob/main/SECURITY.md).
