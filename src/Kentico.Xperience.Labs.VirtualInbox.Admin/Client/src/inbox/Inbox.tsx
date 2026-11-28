@@ -1,8 +1,8 @@
-import React from 'react';
-import { RefreshCw, Search, Trash2 } from 'lucide-react';
-import { Pagination } from '@kentico/xperience-admin-components';
-import type { VirtualEmailListItemDto } from './types';
-import { Button, Checkbox, Input } from '../ui/xperience';
+import React from "react";
+import { RefreshCw, Search, Trash2 } from "lucide-react";
+import { Pagination } from "@kentico/xperience-admin-components";
+import type { VirtualEmailListItemDto } from "./types";
+import { Button, Checkbox, Input } from "../ui/xperience";
 import {
   Table,
   TableBody,
@@ -10,7 +10,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '../ui/table';
+} from "../ui/table";
 
 interface InboxProps {
   emails: VirtualEmailListItemDto[];
@@ -58,10 +58,10 @@ export const Inbox = (props: InboxProps) => (
           onClick={props.OnDeleteAllOrSelected}
         >
           {props.bulkDeleteInProgress
-            ? 'Deleting...'
+            ? "Deleting..."
             : props.hasSelectedEmails
               ? `Delete selected (${props.selectedEmailGuids.length})`
-              : 'Delete all'}
+              : "Delete all"}
         </Button>
       </div>
       <div className="mt-3">
@@ -96,7 +96,7 @@ export const Inbox = (props: InboxProps) => (
               <TableRow
                 key={message.messageGuid}
                 aria-selected={props.selectedEmailGuid === message.messageGuid}
-                className={`cursor-pointer ${props.detailInProgress ? 'opacity-70' : ''}`}
+                className={`cursor-pointer ${props.detailInProgress ? "opacity-70" : ""}`}
                 data-selected={props.selectedEmailGuid === message.messageGuid}
                 onClick={() => {
                   if (!props.detailInProgress) {
@@ -110,13 +110,15 @@ export const Inbox = (props: InboxProps) => (
                     checked={props.selectedEmailGuids.includes(
                       message.messageGuid,
                     )}
-                    OnChange={(checked) =>
-                      props.OnToggleEmailSelection(message, checked)
-                    }
-                    onClick={(event) => event.stopPropagation()}
+                    OnChange={(checked) => {
+                      props.OnToggleEmailSelection(message, checked);
+                    }}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                    }}
                   />
                 </TableCell>
-                <TableCell>{message.subject || '(no subject)'}</TableCell>
+                <TableCell>{message.subject || "(no subject)"}</TableCell>
                 <TableCell className="xp-muted">{message.sender}</TableCell>
                 <TableCell className="max-w-[18rem] whitespace-normal break-all xp-muted">
                   {message.recipientsTo}
@@ -131,7 +133,7 @@ export const Inbox = (props: InboxProps) => (
                 <TableCell className="xp-emptyState" colSpan={5}>
                   {props.searchTerm.trim()
                     ? `No emails match "${props.searchTerm}".`
-                    : 'No emails found.'}
+                    : "No emails found."}
                 </TableCell>
               </TableRow>
             )}
@@ -141,7 +143,7 @@ export const Inbox = (props: InboxProps) => (
       <div className="flex items-center justify-between gap-4 border-t p-2">
         <span className="text-sm xp-muted">
           {props.totalEmailCount === 0
-            ? '0 emails'
+            ? "0 emails"
             : props.pageSize === 0
               ? `Showing 1-${props.totalEmailCount} of ${props.totalEmailCount}`
               : `Showing ${(props.pageNumber - 1) * props.pageSize + 1}-${Math.min(
@@ -155,9 +157,9 @@ export const Inbox = (props: InboxProps) => (
             <select
               aria-label="Emails per page"
               className="xp-select"
-              onChange={(event) =>
-                props.OnPageSizeChange(Number(event.target.value))
-              }
+              onChange={(event) => {
+                props.OnPageSizeChange(Number(event.target.value));
+              }}
               value={props.pageSize}
             >
               <option value={50}>50</option>

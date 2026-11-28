@@ -1,4 +1,4 @@
-import './globals.css';
-import './ui/xperience/styles.css';
+import "./globals.css";
+import "./ui/xperience/styles.css";
 
-export * from './inbox/VirtualInboxTemplate';
+export * from "./inbox/VirtualInboxTemplate";

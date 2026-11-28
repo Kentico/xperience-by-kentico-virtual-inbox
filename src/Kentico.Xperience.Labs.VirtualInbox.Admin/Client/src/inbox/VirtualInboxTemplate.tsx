@@ -1,28 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Info, RefreshCw } from 'lucide-react';
-import { usePageCommand } from '@kentico/xperience-admin-base';
-import { Inbox } from './Inbox';
-import { Preview } from './Preview';
+import React, { useEffect, useRef, useState } from "react";
+import { Info, RefreshCw } from "lucide-react";
+import { usePageCommand } from "@kentico/xperience-admin-base";
+import { Inbox } from "./Inbox";
+import { Preview } from "./Preview";
 import type {
   VirtualEmailDetailDto,
   VirtualEmailListItemDto,
   VirtualEmailPageDto,
-} from './types';
-import { Button } from '../ui/xperience';
+} from "./types";
+import { Button } from "../ui/xperience";
 
-type LoadVirtualEmailDetailCommandParams = {
+interface LoadVirtualEmailDetailCommandParams {
   messageGuid: string;
-};
+}
 
-type LoadVirtualEmailsCommandParams = {
+interface LoadVirtualEmailsCommandParams {
   pageNumber: number;
   pageSize: number;
   searchTerm: string;
-};
+}
 
-type DeleteVirtualEmailsCommandParams = {
+interface DeleteVirtualEmailsCommandParams {
   messageIds?: number[];
-};
+}
 
 interface VirtualEmailInboxClientProperties {
   isEnabled: boolean;
@@ -38,15 +38,15 @@ export const VirtualInboxTemplate = (
   props: VirtualEmailInboxClientProperties,
 ) => {
   const hasRefreshCommand =
-    typeof props.refreshEmailsCommandName === 'string' &&
+    typeof props.refreshEmailsCommandName === "string" &&
     props.refreshEmailsCommandName.length > 0;
 
   const [pageData, setPageData] = useState(props.emails);
   const [currentPage, setCurrentPage] = useState(props.emails.pageNumber);
   const [selectedEmail, setSelectedEmail] =
     useState<VirtualEmailDetailDto | null>(null);
-  const [previewTab, setPreviewTab] = useState<'email' | 'metadata'>('email');
-  const [searchTerm, setSearchTerm] = useState('');
+  const [previewTab, setPreviewTab] = useState<"email" | "metadata">("email");
+  const [searchTerm, setSearchTerm] = useState("");
   const [pageSize, setPageSize] = useState(props.emails.pageSize);
   const [emailsInProgress, setEmailsInProgress] = useState(false);
   const [detailInProgress, setDetailInProgress] = useState(false);
@@ -75,17 +75,17 @@ export const VirtualInboxTemplate = (
     };
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setIsInfoPopoverOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleEscape);
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleEscape);
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleEscape);
       if (searchTimeoutRef.current) {
         clearTimeout(searchTimeoutRef.current);
       }
@@ -94,8 +94,7 @@ export const VirtualInboxTemplate = (
 
   const applyPageResponse = (response?: VirtualEmailPageDto | null) => {
     if (
-      response &&
-      response.requestedPageNumber === latestRequestRef.current.pageNumber &&
+      response?.requestedPageNumber === latestRequestRef.current.pageNumber &&
       response.pageSize === latestRequestRef.current.pageSize &&
       response.searchTerm === latestRequestRef.current.searchTerm
     ) {
@@ -126,7 +125,7 @@ export const VirtualInboxTemplate = (
   >(
     hasRefreshCommand
       ? props.refreshEmailsCommandName
-      :       props.loadEmailsCommandName,
+      : props.loadEmailsCommandName,
     {
       after: applyPageResponse,
     },
@@ -175,7 +174,7 @@ export const VirtualInboxTemplate = (
 
   const openEmail = async (
     emailGuid: string,
-    tab: 'email' | 'metadata' = 'email',
+    tab: "email" | "metadata" = "email",
   ) => {
     setPreviewTab(tab);
     setDetailInProgress(true);
@@ -206,7 +205,10 @@ export const VirtualInboxTemplate = (
           items: previous.items.filter(
             (item) => !selectedGuids.has(item.messageGuid),
           ),
-          totalCount: Math.max(0, previous.totalCount - selectedEmailIds.length),
+          totalCount: Math.max(
+            0,
+            previous.totalCount - selectedEmailIds.length,
+          ),
         }));
         setSelectedEmail((previous) =>
           previous && selectedGuids.has(previous.messageGuid) ? null : previous,
@@ -299,12 +301,12 @@ export const VirtualInboxTemplate = (
     }
 
     return new Intl.DateTimeFormat(undefined, {
-      year: 'numeric',
-      month: 'short',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
     }).format(date);
   };
 
@@ -314,9 +316,7 @@ export const VirtualInboxTemplate = (
       selectedEmailGuids.includes(item.messageGuid),
     );
   const totalPages =
-    pageSize === 0
-      ? 1
-      : Math.max(1, Math.ceil(pageData.totalCount / pageSize));
+    pageSize === 0 ? 1 : Math.max(1, Math.ceil(pageData.totalCount / pageSize));
 
   return (
     <div className="xp-page">
@@ -331,13 +331,15 @@ export const VirtualInboxTemplate = (
                 aria-haspopup="dialog"
                 color="quinary"
                 icon={<Info size={16} />}
-                onClick={() => setIsInfoPopoverOpen((value) => !value)}
+                onClick={() => {
+                  setIsInfoPopoverOpen((value) => !value);
+                }}
               />
               {isInfoPopoverOpen && (
                 <div className="xp-popover">
                   When enabled, the Virtual Inbox captures emails from Xperience
                   by Kentico&apos;s email queue instead of sending them to
-                  recipients. For more information, visit{' '}
+                  recipients. For more information, visit{" "}
                   <a
                     className="xp-link"
                     href="https://github.com/Kentico/xperience-by-kentico-virtual-inbox"
@@ -345,7 +347,7 @@ export const VirtualInboxTemplate = (
                     target="_blank"
                   >
                     Kentico&apos;s GitHub repository
-                  </a>{' '}
+                  </a>{" "}
                   for this integration.
                 </div>
               )}
@@ -359,9 +361,9 @@ export const VirtualInboxTemplate = (
               ) : undefined
             }
             inProgress={emailsInProgress}
-            onClick={() => refreshInbox()}
+            onClick={() => void refreshInbox()}
           >
-            {emailsInProgress ? 'Loading...' : 'Refresh'}
+            {emailsInProgress ? "Loading..." : "Refresh"}
           </Button>
         </div>
 
@@ -379,8 +381,8 @@ export const VirtualInboxTemplate = (
             <div className="min-h-0">
               <Inbox
                 FormatDate={formatDate}
-                OnDeleteAllOrSelected={removeAllOrSelectedEmails}
-                OnOpenEmail={openEmail}
+                OnDeleteAllOrSelected={() => void removeAllOrSelectedEmails()}
+                OnOpenEmail={(emailGuid) => void openEmail(emailGuid)}
                 OnPageChange={(page) => void loadPage(page, searchTerm)}
                 OnPageSizeChange={changePageSize}
                 OnSearchTermChange={changeSearchTerm}
@@ -404,7 +406,9 @@ export const VirtualInboxTemplate = (
             <div className="min-h-0">
               <Preview
                 FormatDate={formatDate}
-                OnClose={() => setSelectedEmail(null)}
+                OnClose={() => {
+                  setSelectedEmail(null);
+                }}
                 SetPreviewTab={setPreviewTab}
                 previewTab={previewTab}
                 selectedEmail={selectedEmail}

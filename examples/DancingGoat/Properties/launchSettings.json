@@ -3,7 +3,7 @@
     "DancingGoat": {
       "commandName": "Project",
       "launchBrowser": false,
-      "applicationUrl": "http://localhost:31286",
+      "applicationUrl": "http://localhost:46659",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

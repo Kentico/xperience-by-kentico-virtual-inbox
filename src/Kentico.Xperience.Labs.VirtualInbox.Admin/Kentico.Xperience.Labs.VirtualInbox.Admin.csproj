@@ -1,18 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Product>Xperience by Kentico Virtual Inbox Administration module</Product>
+    <AdminOrgName>kentico</AdminOrgName>
+    <Product>Xperience by Kentico Labs: Virtual Inbox administration</Product>
     <Title>$(Product)</Title>
-    <PackageId>Kentico.Xperience.Labs.VirtualInbox.Admin</PackageId>
     <Description>Adds Administration application UI for Xperience by Kentico Virtual Inbox.</Description>
   </PropertyGroup>
-
-  <PropertyGroup>
-    <AdminOrgName>kentico</AdminOrgName>
-  </PropertyGroup>
-
-  <ItemGroup>
-    <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute"></AssemblyAttribute>
-  </ItemGroup>
 
   <ItemGroup>
     <!-- Requires that npm run build or npm run build:dev was executed _before_ the .NET build -->
@@ -25,6 +17,10 @@
     <Compile Remove="Client\node_modules\**" />
     <EmbeddedResource Remove="Client\node_modules\**" />
     <None Remove="Client\node_modules\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute"></AssemblyAttribute>
   </ItemGroup>
 
   <Target Name="NpmInstall" BeforeTargets="NpmBuildClient" Condition=" '$(Configuration)|$(Platform)' != 'Debug|AnyCPU' ">
@@ -45,7 +41,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="kentico.xperience.admin" />
+    <PackageReference Include="Kentico.Xperience.Admin" />
   </ItemGroup>
 
   <ItemGroup>

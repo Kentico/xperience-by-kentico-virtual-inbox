@@ -19,7 +19,7 @@ stages:
   - stage: Build
     jobs:
       - job: Build
-        displayName: Build, Sign, Test & Pack
+        displayName: Build, Sign & Pack
 
         variables:
           - group: Code Sign KV Auth

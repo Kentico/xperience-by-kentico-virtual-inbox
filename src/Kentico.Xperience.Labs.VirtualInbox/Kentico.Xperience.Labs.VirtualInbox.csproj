@@ -1,18 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <Product>Xperience by Kentico Virtual Inbox</Product>
+    <Product>Xperience by Kentico Labs: Virtual Inbox</Product>
     <Title>$(Product)</Title>
-    <PackageId>Kentico.Xperience.Labs.VirtualInbox</PackageId>
     <Description>Adds core object types and services for Xperience by Kentico Virtual Inbox.</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <AssemblyAttribute Include="CMS.AssemblyDiscoverableAttribute"></AssemblyAttribute>
+    <InternalsVisibleTo Include="$(AssemblyName).Tests" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="kentico.xperience.core" />
+    <PackageReference Include="Kentico.Xperience.WebApp" />
   </ItemGroup>
 
 </Project>

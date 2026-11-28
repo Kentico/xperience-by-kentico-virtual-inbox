@@ -1,4 +1,4 @@
-export type VirtualEmailListItemDto = {
+export interface VirtualEmailListItemDto {
   messageId: number;
   messageGuid: string;
   subject: string;
@@ -6,18 +6,18 @@ export type VirtualEmailListItemDto = {
   recipientsTo: string;
   sentUtc: string;
   status: string;
-};
+}
 
-export type VirtualEmailPageDto = {
+export interface VirtualEmailPageDto {
   items: VirtualEmailListItemDto[];
   totalCount: number;
   pageNumber: number;
   requestedPageNumber: number;
   pageSize: number;
   searchTerm: string;
-};
+}
 
-export type VirtualEmailDetailDto = {
+export interface VirtualEmailDetailDto {
   messageGuid: string;
   subject: string;
   sender: string;
@@ -26,4 +26,4 @@ export type VirtualEmailDetailDto = {
   status: string;
   bodyHtml: string;
   bodyPlainText: string;
-};
+}
