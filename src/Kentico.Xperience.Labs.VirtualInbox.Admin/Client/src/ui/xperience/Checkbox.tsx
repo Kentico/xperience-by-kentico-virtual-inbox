@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface CheckboxProps {
   checked: boolean;
@@ -20,7 +20,9 @@ export const Checkbox = ({
       aria-label={ariaLabel}
       checked={checked}
       disabled={disabled}
-      onChange={(event) => onChange(event.target.checked)}
+      onChange={(event) => {
+        onChange(event.target.checked);
+      }}
       onClick={onClick}
       type="checkbox"
     />

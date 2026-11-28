@@ -1,0 +1,27 @@
+{
+  "template": "Kentico/repo-template-xperience",
+  "version": "v1.2.1",
+  "commit": "f919f5b2acbdcaba7f6aaa579e5125b4c1b72b90",
+  "setup": {
+    "family": "Labs",
+    "name": "VirtualInbox",
+    "displayName": "Virtual Inbox",
+    "example": false,
+    "noAdmin": false,
+    "gitHubOrg": "Kentico",
+    "repoSlug": "xperience-by-kentico-virtual-inbox",
+    "author": null
+  },
+  "skipped": [
+    {
+      "release": "v1.2.1",
+      "change": "Admin client NpmInstall runs npm ci without --include=optional",
+      "reason": "Kept --include=optional (added in 77168e4 so CI installs the client's optional npm dependencies, such as Tailwind's platform packages)"
+    },
+    {
+      "release": "v1.2.1",
+      "change": "UICategory for the sample admin application",
+      "reason": "Virtual Inbox stays in the built-in Development category"
+    }
+  ]
+}

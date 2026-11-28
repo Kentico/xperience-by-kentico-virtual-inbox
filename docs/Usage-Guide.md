@@ -8,7 +8,19 @@ This guide explains how to use the Virtual Inbox integration in an ASP.NET Core 
 ## Requirements
 
 - .NET 10 / ASP.NET Core 10
-- Xperience by Kentico 31.9.2 or newer
+- Xperience by Kentico 31.11.0 or newer
+
+## Upgrading from 2.x to 3.0
+
+Virtual Inbox is meant for pre-production environments only, so 3.0 makes breaking changes instead of keeping compatibility shims:
+
+1. Update Xperience by Kentico to 31.11.0 or newer; 3.0 does not support older versions.
+1. Update all three packages (`Kentico.Xperience.Labs.VirtualInbox`, `.Admin`, `.MCP`) to 3.0 together.
+1. The module and object type were renamed to the Kentico Labs convention: module `CMS.Integration.VirtualInbox` is now `CMS.Labs.VirtualInbox`, and class `Kentico.VirtualEmail` (object type `kentico.virtualemail`, table `Kentico_VirtualEmail`) is now `KenticoLabsVirtualInbox.VirtualEmail`. On first start, 3.0 renames the module, deletes the old class with its table, and creates the new one. **Emails captured by 2.x are deleted.** Code that uses `VirtualEmailInfo` needs no change; update SQL or repository filters that name the old class or table.
+1. If your Continuous Integration `repository.config` excludes the old names, replace them with the new ones.
+1. The core package now depends on `Kentico.Xperience.WebApp` instead of `Kentico.Xperience.Core`. Projects that reference it from a non-web class library get the ASP.NET Core shared framework as a dependency; move the registration into the web application if that is a problem.
+
+Service registration (`AddVirtualInboxClient`, `AddVirtualInboxCore`, `WithVirtualInboxTools`), configuration (`Kentico:VirtualInbox`), and stored emails are unchanged.
 
 ## Overview
 
@@ -135,7 +147,7 @@ In `appsettings.Development.json` (or equivalent environment-specific configurat
        },
        "your-app": {
          "type": "http",
-         "url": "http://localhost:31286/mcp"
+         "url": "http://localhost:46659/mcp"
        }
      }
    }
@@ -143,7 +155,7 @@ In `appsettings.Development.json` (or equivalent environment-specific configurat
 
 ## Local system email with Mailpit
 
-Virtual Inbox captures emails handled by its configured email client. To also inspect system emails (such as password resets and administration notifications), configure Xperience's system SMTP client to send to a local SMTP sink. The Dancing Goat sample uses Mailpit on `localhost:1025`; its setup command and other sample configuration are in the [Contributing Setup](./Contributing-Setup.md#local-smtp).
+Virtual Inbox captures emails handled by its configured email client. To also inspect system emails (such as password resets and administration notifications), configure Xperience's system SMTP client to send to a local SMTP sink. The Dancing Goat sample uses Mailpit on `localhost:1025`; its setup command and other sample configuration are in the [Contributing Setup](./Contributing-Setup.md#email).
 
 Register system SMTP options from configuration in `Program.cs`:
 
