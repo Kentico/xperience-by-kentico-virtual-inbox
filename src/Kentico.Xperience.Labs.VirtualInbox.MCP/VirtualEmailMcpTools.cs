@@ -131,7 +131,8 @@ public static class VirtualEmailMcpTools
         item.VirtualEmailSubject,
         item.VirtualEmailBodyHTML,
         item.VirtualEmailBodyPlainText,
-        item.VirtualEmailSentUTCDate,
+        // Stored as UTC but read back with Kind=Unspecified; DateTimeOffset serializes with an offset (JSON Schema "date-time")
+        new DateTimeOffset(DateTime.SpecifyKind(item.VirtualEmailSentUTCDate, DateTimeKind.Utc)),
         item.VirtualEmailStatus,
         item.VirtualEmailErrorMessage,
         item.VirtualEmailChannelName,
@@ -148,7 +149,7 @@ public sealed record VirtualEmailMcpRecord(
     string VirtualEmailSubject,
     string VirtualEmailBodyHTML,
     string VirtualEmailBodyPlainText,
-    DateTime VirtualEmailSentUTCDate,
+    DateTimeOffset VirtualEmailSentUTCDate,
     string VirtualEmailStatus,
     string VirtualEmailErrorMessage,
     string VirtualEmailChannelName,
