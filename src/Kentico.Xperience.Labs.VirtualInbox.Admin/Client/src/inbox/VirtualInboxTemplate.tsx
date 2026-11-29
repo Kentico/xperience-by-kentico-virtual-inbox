@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Info, RefreshCw } from "lucide-react";
 import { usePageCommand } from "@kentico/xperience-admin-base";
 import { Inbox } from "./Inbox";

@@ -1,4 +1,3 @@
-import React from "react";
 import { RefreshCw, Search, Trash2 } from "lucide-react";
 import { Pagination } from "@kentico/xperience-admin-components";
 import type { VirtualEmailListItemDto } from "./types";

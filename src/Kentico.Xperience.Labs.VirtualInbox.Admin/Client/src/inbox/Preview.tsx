@@ -1,4 +1,3 @@
-import React from "react";
 import { X } from "lucide-react";
 import type { VirtualEmailDetailDto } from "./types";
 import { Button, NameToggleButtons } from "../ui/xperience";
