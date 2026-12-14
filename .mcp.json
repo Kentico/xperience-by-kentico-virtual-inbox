@@ -11,7 +11,7 @@
     "xperience-management-mcp": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@kentico/management-api-mcp@31.11.0"],
+      "args": ["-y", "@kentico/management-api-mcp@32.0.1"],
       "env": {
         "MANAGEMENT_API_URL": "http://localhost:46659/kentico-api/management",
         "MANAGEMENT_API_SECRET": "mcp_secret_088CCE00-32DE-483F-8373-4F3D19D675C5"
