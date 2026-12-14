@@ -46,7 +46,7 @@ public static class VirtualInboxServiceCollectionExtensions
     /// Configuration flow:
     /// <list type="number">
     /// <item>Ensures core services are registered via <see cref="AddVirtualInboxCore"/></item>
-    /// <item>Loads <see cref="VirtualInboxOptions"/> from the <c>Kentico:VirtualInbox</c> configuration section</item>
+    /// <item>Loads <see cref="VirtualInboxOptions"/> from the <c>KenticoLabsVirtualInbox</c> configuration section</item>
     /// <item>Registers options with the dependency injection container (supports <c>IOptions&lt;VirtualInboxOptions&gt;</c>)</item>
     /// </list>
     /// </para>
@@ -97,26 +97,24 @@ public static class VirtualInboxServiceCollectionExtensions
 /// </para>
 /// <code>
 /// {
-///   "Kentico": {
-///     "VirtualInbox": {
-///       "Enabled": true
-///     }
+///   "KenticoLabsVirtualInbox": {
+///     "Enabled": true
 ///   }
 /// }
 /// </code>
 /// <para>
-/// Settings can be overridden using environment variables (e.g., <c>Kentico__VirtualInbox__Enabled=true</c>).
+/// Settings can be overridden using environment variables (e.g., <c>KenticoLabsVirtualInbox__Enabled=true</c>).
 /// </para>
 /// </remarks>
 public sealed class VirtualInboxOptions
 {
     /// <summary>
-    /// Configuration section path: <c>Kentico:VirtualInbox</c>.
+    /// Configuration section path: <c>KenticoLabsVirtualInbox</c>.
     /// </summary>
     /// <remarks>
     /// Used to locate Virtual Inbox settings in <c>appsettings.json</c> or environment variables.
     /// </remarks>
-    public const string SectionPath = "Kentico:VirtualInbox";
+    public const string SectionPath = "KenticoLabsVirtualInbox";
 
     /// <summary>
     /// Gets or sets a value indicating whether the Virtual Inbox email client is enabled.
