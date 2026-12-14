@@ -36,6 +36,7 @@ What are some use cases for this integration?
 
 | Xperience Version | Library Version                                         |
 | ----------------- | ------------------------------------------------------- |
+| >= 32.0.1         | 4.0.0                                                   |
 | >= 31.11.0        | 3.0.0                                                   |
 | >= 31.9.2         | 2.0.0                                                   |
 | >= 31.2.0         | 1.0.0 - 1.4.0 (final release under the old package IDs) |

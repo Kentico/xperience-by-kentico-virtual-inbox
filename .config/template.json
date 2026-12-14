@@ -1,7 +1,7 @@
 {
   "template": "Kentico/repo-template-xperience",
-  "version": "v1.2.1",
-  "commit": "f919f5b2acbdcaba7f6aaa579e5125b4c1b72b90",
+  "version": "v2.1.0",
+  "commit": "fd42b861024077cce1fd65327cbe59a99ea6e9dc",
   "setup": {
     "family": "Labs",
     "name": "VirtualInbox",
@@ -22,6 +22,11 @@
       "release": "v1.2.1",
       "change": "UICategory for the sample admin application",
       "reason": "Virtual Inbox stays in the built-in Development category"
+    },
+    {
+      "release": "v1.2.3",
+      "change": "Settings root key named by family (KenticoLabsVirtualInbox)",
+      "reason": "Released library keeps its Kentico:VirtualInbox key; noted as an exception in docs/Contributing-Setup.md"
     }
   ]
 }

@@ -8,7 +8,14 @@ This guide explains how to use the Virtual Inbox integration in an ASP.NET Core 
 ## Requirements
 
 - .NET 10 / ASP.NET Core 10
-- Xperience by Kentico 31.11.0 or newer
+- Xperience by Kentico 32.0.1 or newer
+
+## Upgrading from 3.x to 4.0
+
+1. Update Xperience by Kentico to 32.0.1 or newer; 4.0 does not support older versions. Xperience 32 can break libraries compiled against older versions at run time, so 4.0 is built against 32.0.1.
+1. Update all three packages (`Kentico.Xperience.Labs.VirtualInbox`, `.Admin`, `.MCP`) to 4.0 together.
+
+Service registration, configuration (`Kentico:VirtualInbox`), and stored emails are unchanged.
 
 ## Upgrading from 2.x to 3.0
 
