@@ -112,10 +112,8 @@ dotnet add package Kentico.Xperience.Labs.VirtualInbox.MCP
 
    ```json
    {
-     "Kentico": {
-       "VirtualInbox": {
-         "Enabled": true
-       }
+     "KenticoLabsVirtualInbox": {
+       "Enabled": true
      }
    }
    ```

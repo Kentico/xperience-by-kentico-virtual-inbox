@@ -22,11 +22,6 @@
       "release": "v1.2.1",
       "change": "UICategory for the sample admin application",
       "reason": "Virtual Inbox stays in the built-in Development category"
-    },
-    {
-      "release": "v1.2.3",
-      "change": "Settings root key named by family (KenticoLabsVirtualInbox)",
-      "reason": "Released library keeps its Kentico:VirtualInbox key; noted as an exception in docs/Contributing-Setup.md"
     }
   ]
 }

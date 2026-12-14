@@ -14,8 +14,18 @@ This guide explains how to use the Virtual Inbox integration in an ASP.NET Core 
 
 1. Update Xperience by Kentico to 32.0.1 or newer; 4.0 does not support older versions. Xperience 32 can break libraries compiled against older versions at run time, so 4.0 is built against 32.0.1.
 1. Update all three packages (`Kentico.Xperience.Labs.VirtualInbox`, `.Admin`, `.MCP`) to 4.0 together.
+1. Move the settings to the new root key. 4.0 no longer reads `Kentico:VirtualInbox`, so without this change Virtual Inbox stays disabled:
 
-Service registration, configuration (`Kentico:VirtualInbox`), and stored emails are unchanged.
+   ```jsonc
+   // 3.x
+   { "Kentico": { "VirtualInbox": { "Enabled": true } } }
+   // 4.0
+   { "KenticoLabsVirtualInbox": { "Enabled": true } }
+   ```
+
+   Environment variables change the same way: `Kentico__VirtualInbox__Enabled` is now `KenticoLabsVirtualInbox__Enabled`.
+
+Service registration and stored emails are unchanged.
 
 ## Upgrading from 2.x to 3.0
 
@@ -89,7 +99,7 @@ if (builder.Environment.IsDevelopment())
 
 `AddVirtualInboxClient(builder.Configuration)` calls `AddVirtualInboxCore()` internally.
 
-- Use `AddVirtualInboxClient(...)` when you want Virtual Inbox to capture outgoing emails based on `Kentico:VirtualInbox:Enabled`.
+- Use `AddVirtualInboxClient(...)` when you want Virtual Inbox to capture outgoing emails based on `KenticoLabsVirtualInbox:Enabled`.
 - Call `AddVirtualInboxCore()` yourself only when you need the Virtual Inbox data model and administration UI support without replacing the default email client.
 - `AddVirtualInboxCore()` by itself does **not** enable email capture.
 
@@ -114,10 +124,8 @@ In `appsettings.Development.json` (or equivalent environment-specific configurat
 
 ```json
 {
-  "Kentico": {
-    "VirtualInbox": {
-      "Enabled": true
-    }
+  "KenticoLabsVirtualInbox": {
+    "Enabled": true
   }
 }
 ```

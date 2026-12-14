@@ -193,7 +193,7 @@ DancingGoat's content types, forms, and any object types it adds for itself are 
 
 The library reads its settings from one root section in the site's `appsettings.json`, bound to an options class:
 
-- Root key: `Kentico:VirtualInbox`. The convention (Kentico Labs: `KenticoLabs<ExtensionName>`) would give `KenticoLabsVirtualInbox`; this library was released before the convention, so it keeps its key.
+- Root key: `KenticoLabsVirtualInbox` (Kentico Labs: `KenticoLabs<ExtensionName>`)
 - Put every setting of the library under it; add no other root keys.
 - Keep the key once released: sites that installed the library depend on it.
 - List the settings in `docs/Usage-Guide.md`.

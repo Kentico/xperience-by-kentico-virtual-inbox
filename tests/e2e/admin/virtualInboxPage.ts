@@ -47,7 +47,7 @@ export class VirtualInboxPage {
     await expect(this.heading).toBeVisible({ timeout: 30_000 });
   }
 
-  // The search box renders only when Kentico:VirtualInbox:Enabled is true
+  // The search box renders only when KenticoLabsVirtualInbox:Enabled is true
   async expectEnabled(): Promise<void> {
     await expect(this.searchBox).toBeVisible();
   }
